@@ -19,8 +19,9 @@ function info
 end
 
 # Create some directories we need, in case they don't already exist
-mkdir -p ~/bin ~/.claude/skills/jira ~/.claude/skills/daily-context ~/.emacs.d/lisp ~/Library/KeyBindings
-mkdir -p ~/.config/clojure-lsp ~/.config/fish/completions ~/.config/fish/functions ~/.config/ghostty ~/.config/git ~/.config/rex
+mkdir -p ~/bin ~/Library/KeyBindings
+mkdir -p ~/.config/fish/completions ~/.config/fish/functions
+mkdir -p ~/.config/ghostty ~/.config/git ~/.config/rex
 mkdir -p ~/Library/LaunchAgents ~/Library/Logs
 
 test -e /usr/local/bin || sudo mkdir -p /usr/local/bin
@@ -31,7 +32,7 @@ set DOTS (dirname (realpath (status filename)))
 set OS (uname)
 
 function work-install
-    [ (whoami) = csims ]
+    [ (hostname) != groot ]
 end
 
 function maybe-link -a source_path target_path use_sudo
@@ -66,11 +67,6 @@ maybe-link bootstrap ~/bin/bootstrap
 maybe-link bin/bookmarks ~/bin/bookmarks
 maybe-link bin/e ~/bin/e
 maybe-link bin/ec ~/bin/ec
-maybe-link bin/jira-adf-extract ~/bin/jira-adf-extract
-maybe-link bin/jira-links ~/bin/jira-links
-maybe-link bin/jira-parent ~/bin/jira-parent
-maybe-link bin/daily-note ~/bin/daily-note
-maybe-link bin/things-to-daily ~/bin/things-to-daily
 maybe-link bin/git-tidy-branches ~/bin/git-tidy-branches
 maybe-link bin/sync-org /usr/local/bin/sync-org true
 if work-install
@@ -78,30 +74,26 @@ if work-install
 else
     maybe-link Brewfile ~/.Brewfile
 end
-maybe-link config/clojure-lsp/config.edn ~/.config/clojure-lsp/config.edn
+
+if not work-install
+    mkdir -p ~/.config/clojure-lsp
+    maybe-link config/clojure-lsp/config.edn ~/.config/clojure-lsp/config.edn
+end
 maybe-link config/fish/config.fish ~/.config/fish/config.fish
 maybe-link config/fish/fish_plugins ~/.config/fish/fish_plugins
-maybe-link config/fish/completions/agent.fish ~/.config/fish/completions/agent.fish
-maybe-link config/fish/completions/deploy.fish ~/.config/fish/completions/deploy.fish
-maybe-link config/fish/functions/deploy.fish ~/.config/fish/functions/deploy.fish
-maybe-link config/fish/functions/recent-epics.fish ~/.config/fish/functions/recent-epics.fish
 maybe-link config/ghostty/config ~/.config/ghostty/config
 maybe-link config/git/config ~/.config/git/config
 maybe-link config/git/ignore ~/.config/git/ignore
 maybe-link config/rex/init.lua ~/.config/rex/init.lua
 if work-install
-    maybe-link emacs.d/lisp/php-cs-fixer-format.el ~/.emacs.d/lisp/php-cs-fixer-format.el
+    mkdir -p ~/.emacs.d/lisp
     maybe-link emacs.d/lisp/work.el ~/.emacs.d/lisp/work.el
+    maybe-link emacs.d/lisp/bookmark-frame.el ~/.emacs.d/lisp/bookmark-frame.el
 end
-maybe-link emacs.d/lisp/bookmark-frame.el ~/.emacs.d/lisp/bookmark-frame.el
 maybe-link emacs.d/init.el ~/.emacs.d/init.el
 maybe-link psqlrc ~/.psqlrc
-maybe-link tmux.conf ~/.tmux.conf
 maybe-link config/claude/settings.json ~/.claude/settings.json
 maybe-link config/claude/statusline.sh ~/.claude/statusline.sh
-maybe-link config/claude/skills/jira/SKILL.md ~/.claude/skills/jira/SKILL.md
-maybe-link config/claude/skills/daily-context/SKILL.md ~/.claude/skills/daily-context/SKILL.md
-maybe-link config/claude/skills/daily-context/VERIFICATION.md ~/.claude/skills/daily-context/VERIFICATION.md
 
 if [ "$OS" = Darwin ]
     source $DOTS/bootstrap.d/homebrew.fish
@@ -109,25 +101,14 @@ if [ "$OS" = Darwin ]
     # mac.fish depends on homebrew being installed
     source $DOTS/bootstrap.d/mac.fish
 
-    # Generate and install the agent launchd plists. Work-only: they need the
-    # jira CLI and the plan-doc vault, neither of which exist elsewhere.
-    if work-install
-        for job in agent-sync agent-sweep
-            set -l agent_plist ~/Library/LaunchAgents/com.jcsims.$job.plist
-            sed "s|__HOME__|$HOME|g" $DOTS/launchd/com.jcsims.$job.plist.template >$agent_plist
-            if not launchctl list 2>/dev/null | grep -q com.jcsims.$job
-                launchctl load $agent_plist
-                info "Loaded $job launchd agent"
-            end
+    if not work-install
+        # Generate and install sync-org launchd plist
+        set -l plist_dest ~/Library/LaunchAgents/com.jcsims.sync-org.plist
+        sed "s|__HOME__|$HOME|g" $DOTS/launchd/com.jcsims.sync-org.plist.template >$plist_dest
+        if not launchctl list 2>/dev/null | grep -q com.jcsims.sync-org
+            launchctl load $plist_dest
+            info "Loaded sync-org launchd agent"
         end
-    end
-
-    # Generate and install sync-org launchd plist
-    set -l plist_dest ~/Library/LaunchAgents/com.jcsims.sync-org.plist
-    sed "s|__HOME__|$HOME|g" $DOTS/launchd/com.jcsims.sync-org.plist.template >$plist_dest
-    if not launchctl list 2>/dev/null | grep -q com.jcsims.sync-org
-        launchctl load $plist_dest
-        info "Loaded sync-org launchd agent"
     end
 end
 

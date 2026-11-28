@@ -1231,7 +1231,6 @@ format. With PREFIX, copy to kill ring."
         (load file))))
 
   (load-file-if-present (concat (user-real-login-name) ".el"))
-  (load-file-if-present "lisp/chatgpt-shell.el")
 
   ;; Bookmark helper
   (load-file-if-present "work-links/work-bookmarks.el")

@@ -13,71 +13,9 @@
 (use-package terraform-mode
   :custom (terraform-format-on-save t))
 
-(use-package apheleia
-  :hook clojure-mode)
-
-(use-package bazel
-  :custom
-  (bazel-buildifier-before-save t)
-  :config
-  (with-eval-after-load 'eglot
-    (add-to-list 'eglot-server-programs
-                 '((bazel-mode bazel-build-mode bazel-workspace-mode) . ("bazel-lsp")))))
-
-(use-package graphql-mode)
-
-(use-package kotlin-ts-mode
-  :mode (("\\.kt\\'" . kotlin-ts-mode)))
-
-(use-package environ)
-(use-package splash
-  :load-path "/Users/csims/code/work/stonehenge/development/emacs/"
-  :config
-  (defun jcs/splash-cider-jack-in ()
-    (interactive)
-    (let (project-dir (project-root (project-current)))
-      (cider-jack-in-clj
-       (list :project-dir project-dir
-             :jack-in-cmd "bazel run //development/repl:repl"))))
-  :custom
-  (splash-stonehenge-dir "/Users/csims/code/work/stonehenge/")
-  (splash-website-dir "/Users/csims/code/work/Website/"))
-
-(use-package php-cs-fixer-format
-  :load-path "./lisp"
-  :custom (php-cs-fixer-format-arguments '("--config=/Users/csims/code/work/Website/.php-cs-fixer.php"))
-  :hook ((php-mode php-ts-mode) . php-cs-fixer-format-on-save-mode))
-
-(use-package php-mode
-  :hook ((php-mode php-ts-mode) . eglot-ensure)
-  :bind
-  (:map php-mode-map
-        ("C-c C-t C-n" . splash-website-test-class)
-        ("C-c C-t C-t" . splash-website-test-method))
-  (:map php-ts-mode-map
-        ("C-c C-t C-n" . splash-website-test-class)
-        ("C-c C-t C-t" . splash-website-test-method)))
-
-(with-eval-after-load 'eglot
-  (add-to-list 'eglot-server-programs
-               '(php-mode . ("intelephense" "--stdio")))
-  (add-to-list 'eglot-server-programs
-               '(php-ts-mode . ("intelephense" "--stdio")))
-  (add-to-list 'eglot-server-programs
-               '(kotlin-ts-mode . ("kotlin-lsp" "--stdio"))))
-
-(use-package ob-php
-  :after ob
-  :config (org-babel-do-load-languages 'org-babel-load-languages
-                                       '((php . t))))
-
-(use-package typescript-ts-mode
-  :ensure f
-  :hook ((typescript-ts-mode . eglot-ensure)))
-
 (use-package obsidian
   :demand t
-  :custom (obsidian-directory "~/notes/splash")
+  :custom (obsidian-directory "~/notes/materialize")
   :config
   (global-obsidian-mode)
 

@@ -8,12 +8,9 @@
   },
   "permissions": {
     "allow": [
-      "Bash(bazel test:*)",
-      "Bash(clj-kondo:*)",
       "Bash(gh pr list:*)",
       "Bash(gh pr view:*)",
-      "Bash(git show:*)",
-      "Bash(bazel query:*)"
+      "Bash(git show:*)"
     ],
     "defaultMode": "auto"
   },
@@ -22,10 +19,7 @@
     "command": "~/.claude/statusline.sh"
   },
   "enabledPlugins": {
-    "clangd-lsp@claude-plugins-official": true,
-    "gopls-lsp@claude-plugins-official": true,
-    "php-lsp@claude-plugins-official": true,
-    "mattpocock-skills@claude-plugins-official": true
+    "clangd-lsp@claude-plugins-official": true
   },
   "alwaysThinkingEnabled": true,
   "autoUpdatesChannel": "stable",

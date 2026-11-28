@@ -6,7 +6,6 @@ brew 'aspell'
 brew 'bash'
 brew 'bash-language-server'
 brew 'bat'
-brew 'bats-core'
 brew 'coreutils' # timeout
 brew 'enchant' # For jinx module build
 brew 'eza'
@@ -21,15 +20,11 @@ brew 'gitu'
 brew 'htop'
 brew 'helix'
 brew 'jq'
-# For the system Java wrappers to find this JDK, symlink it with
-#   sudo ln -sfn /opt/homebrew/opt/openjdk/libexec/openjdk@25.jdk /Library/Java/JavaVirtualMachines/openjdk.jdk
-brew 'openjdk@25', link: true
 brew 'mas'
 brew 'neovim'
 brew 'pkg-config' # For jinx module build
 brew 'postgresql'
 brew 'ripgrep'
-brew 'rust'
 brew 'shellcheck'
 brew 'terminal-notifier'
 brew 'tokei'
