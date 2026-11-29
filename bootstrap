@@ -23,6 +23,7 @@ mkdir -p ~/bin ~/Library/KeyBindings
 mkdir -p ~/.config/fish/completions ~/.config/fish/functions
 mkdir -p ~/.config/ghostty ~/.config/git ~/.config/rex
 mkdir -p ~/Library/LaunchAgents ~/Library/Logs
+mkdir -p ~/code/work
 
 test -e /usr/local/bin || sudo mkdir -p /usr/local/bin
 
@@ -94,6 +95,9 @@ maybe-link emacs.d/init.el ~/.emacs.d/init.el
 maybe-link psqlrc ~/.psqlrc
 maybe-link config/claude/settings.json ~/.claude/settings.json
 maybe-link config/claude/statusline.sh ~/.claude/statusline.sh
+if work-install
+    maybe-link code/work/gitconfig ~/code/work/.gitconfig
+end
 
 if [ "$OS" = Darwin ]
     source $DOTS/bootstrap.d/homebrew.fish
