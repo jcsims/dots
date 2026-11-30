@@ -72,7 +72,7 @@ if status is-interactive
     # Delete Other Branches
     abbr --add gdob 'git branch | grep -v \'^*\' | grep -v \'^+\' | grep -v main | grep -v master | xargs git branch -D'
     # Set Upstream
-    abbr --add gsu 'git branch --set-upstream-to=origin/master (git branch --show-current)'
+    abbr --add gsu 'git branch --set-upstream-to=origin/main (git branch --show-current)'
 
     abbr --add cat bat
 
