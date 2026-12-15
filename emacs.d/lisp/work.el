@@ -13,6 +13,12 @@
 (use-package terraform-mode
   :custom (terraform-format-on-save t))
 
+;; Match Materialize's import style for rust-analyzer auto-imports:
+;; https://github.com/MaterializeInc/materialize/blob/main/doc/developer/style.md#rust-analyzer-configuration
+(setq-default eglot-workspace-configuration
+              '(:rust-analyzer (:imports (:granularity (:group "module")
+                                          :prefix "crate"))))
+
 (use-package obsidian
   :demand t
   :custom (obsidian-directory "~/notes/materialize")

@@ -151,12 +151,12 @@ font."
 
 ;; Borrowed from
 ;; https://skybert.net/emacs/get-clickable-jira-links-in-your-org-files/
-;; This highlights the Jira ticket comments we use in the code.
+;; This highlights the Linear ticket comments we use in the code.
 (use-package bug-reference
   :ensure f
   :config
-  (setq bug-reference-bug-regexp "\\(\\(RATE-[0-9]+\\|LOS-[0-9]+\\|AR-[0-9]+\\|RENG-[0-9]+\\)\\)"
-        bug-reference-url-format "https://splashfinancial.atlassian.net/browse/%s")
+  (setq bug-reference-bug-regexp "\\(\\(SS-[0-9]+\\|CPU-[0-9]+\\)\\)"
+        bug-reference-url-format "https://linear.app/materializeinc/issue/%s")
   :hook (prog-mode . bug-reference-prog-mode))
 
 (use-package breadcrumb
